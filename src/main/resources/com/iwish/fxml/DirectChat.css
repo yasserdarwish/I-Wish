@@ -1,0 +1,15 @@
+/* DirectChat.css - screen styles. Everything shared lives in base.css. */
+@import "base.css";
+
+.chat-main { -fx-background-color: transparent; }
+.btn-send {
+    -fx-background-color: #A78BE8;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 11 20 11 20;
+    -fx-cursor: hand;
+}
+.btn-send .icon { -fx-background-color: #FFFFFF; }
+.bubble-in .label, .bubble-out .label { -fx-wrap-text: true; }

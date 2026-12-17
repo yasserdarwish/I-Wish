@@ -1,0 +1,5 @@
+/* ContributionSuccessDialog.css - screen styles. Everything shared lives in base.css. */
+@import "base.css";
+
+.success-panel { -fx-alignment: top-left; }
+.success-panel .label { -fx-font-size: 13; -fx-text-fill: -green-ink; }
