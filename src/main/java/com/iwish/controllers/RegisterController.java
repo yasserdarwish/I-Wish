@@ -4,6 +4,7 @@
  */
 package com.iwish.controllers;
 
+import com.iwish.App;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -88,7 +89,7 @@ public class RegisterController implements Initializable {
         String email = emailField.getText().trim();
         String password = passwordField.getText().trim();
         String confirmPassword = confirmPasswordField.getText().trim();
-        boolean isValid = false;
+        boolean isValid = true;
         
         if (email.isEmpty() || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
             setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
@@ -112,9 +113,7 @@ public class RegisterController implements Initializable {
         
         if (!isValid) return;
         
-        Parent homeRoot = FXMLLoader.load(getClass().getResource("fxml/MyWishList.fxml"));
-        Scene currentScene = passwordField.getScene();
-        currentScene.setRoot(homeRoot);
+        App.setRoot("fxml/MyWishList");
     }
 
     private void setupClearOnType(TextInputControl field, Label errorLabel) {
