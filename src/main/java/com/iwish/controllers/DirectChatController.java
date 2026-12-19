@@ -16,7 +16,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-
+import com.iwish.network.ChatClient;
 /**
  * FXML Controller class
  *
@@ -79,6 +79,12 @@ public class DirectChatController implements Initializable {
 
     @FXML
     private void send(ActionEvent event) {
+          String message = messageField.getText();
+
+    if (!message.isBlank()) {
+       // ChatClient.sendMessage(receiverId, message);
+    }
+         messageField.clear();
     }
     
 }
