@@ -5,6 +5,7 @@
 package com.iwish.controllers;
 
 import com.iwish.App;
+import com.iwish.helper.RegisterValidation;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -77,10 +78,10 @@ public class RegisterController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        setupClearOnType(nameField, nameErrorLabel);
-        setupClearOnType(emailField, emailErrorLabel);
-        setupClearOnType(passwordField, passwordErrorLabel);
-        setupClearOnType(confirmPasswordField, confirmPasswordErrorLabel);
+        RegisterValidation.setupClearOnType(nameField, nameErrorLabel);
+        RegisterValidation.setupClearOnType(emailField, emailErrorLabel);
+        RegisterValidation.setupClearOnType(passwordField, passwordErrorLabel);
+        RegisterValidation.setupClearOnType(confirmPasswordField, confirmPasswordErrorLabel);
     }
 
     @FXML
@@ -92,22 +93,22 @@ public class RegisterController implements Initializable {
         boolean isValid = true;
         
         if (email.isEmpty() || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
+            RegisterValidation.setFieldError(emailField, emailErrorLabel, "Enter a valid email address.");
             isValid = false;
         }
         
         if (name.isEmpty() || name.length() < 3) {
-            setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
+            RegisterValidation.setFieldError(nameField, nameErrorLabel, "Enter a valid user name.");
             isValid = false;
         }
         
         if (password.isEmpty() || password.length() < 6) {
-            setFieldError(passwordField, passwordErrorLabel, "Password must be at least 6 characters");
+            RegisterValidation.setFieldError(passwordField, passwordErrorLabel, "Password must be at least 6 characters");
             isValid = false;
         }
         
         if (confirmPassword.isEmpty() || !password.equals(confirmPassword)) {
-            setFieldError(confirmPasswordField, confirmPasswordErrorLabel, "Confirm password must be identical to password");
+            RegisterValidation.setFieldError(confirmPasswordField, confirmPasswordErrorLabel, "Confirm password must be identical to password");
             isValid = false;
         }
         
@@ -115,26 +116,4 @@ public class RegisterController implements Initializable {
         
         App.setRoot("fxml/MyWishList");
     }
-
-    private void setupClearOnType(TextInputControl field, Label errorLabel) {
-        field.textProperty().addListener((obs, oldVal, newVal) -> {
-            setFieldError(field, errorLabel, null);
-        });
-    }
-
-    private void setFieldError(TextInputControl field, Label errorLabel, String message) {
-        if (message != null && !message.isEmpty()) {
-            if (!field.getStyleClass().contains("error-field")) {
-                field.getStyleClass().add("error-field");
-            }
-            errorLabel.setText(message);
-            errorLabel.setVisible(true);
-            errorLabel.setManaged(true);
-        } else {
-            field.getStyleClass().remove("error-field");
-            errorLabel.setVisible(false);
-            errorLabel.setManaged(false);
-        }
-    }
-
 }
